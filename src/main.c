@@ -6,7 +6,7 @@
 /*   By: lvan-bre <lvan-bre@student.42lehavre.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 18:37:20 by lvan-bre          #+#    #+#             */
-/*   Updated: 2025/03/14 19:06:44 by lvan-bre         ###   ########.fr       */
+/*   Updated: 2025/03/14 19:35:05 by lvan-bre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,7 @@ int	main(int argc, char **argv)
 		return (0);
 	data.stack_a = char_to_int_stack(buffer, &data);
 	exit_darray(buffer, "", "");
-	printlinkedlist(data.stack_a);
 	ft_indexage(&data);
-	printlinkedlist(data.stack_a);
 	select_sort(&data);
 	free_stk(data.stack_a);
 	return (0);
