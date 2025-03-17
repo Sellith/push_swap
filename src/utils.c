@@ -6,7 +6,7 @@
 /*   By: lvan-bre <lvan-bre@student.42lehavre.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 20:06:10 by lvan-bre          #+#    #+#             */
-/*   Updated: 2025/03/14 18:33:32 by lvan-bre         ###   ########.fr       */
+/*   Updated: 2025/03/17 12:30:19 by lvan-bre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ char	*ft_skipzero(char *sent)
 {
 	char	*buffer;
 	char	*tmp;
+	char	*resneg;
 
 	tmp = NULL;
 	if (*sent == '+' || *sent == '-')
@@ -31,9 +32,10 @@ char	*ft_skipzero(char *sent)
 	buffer = ft_strdup(sent);
 	if (tmp)
 	{
-		ft_strlcat(tmp, buffer, ft_strlen(tmp) + ft_strlen(buffer) + 1);
+		resneg = ft_strjoin(tmp, buffer);
 		free(buffer);
-		return (tmp);
+		free(tmp);
+		return (resneg);
 	}
 	return (buffer);
 }
@@ -46,18 +48,6 @@ int	ft_arraycount(char **sent)
 	while (sent[i] != NULL)
 		i++;
 	return (i);
-}
-
-void	printlinkedlist(t_stack *data)
-{
-	t_stack	*current;
-
-	current = data;
-	while (current != NULL)
-	{
-		printf("%i\n", current->value);
-		current = current->next;
-	}
 }
 
 void	pall(t_struct *data)
